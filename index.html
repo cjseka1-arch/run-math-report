@@ -81,6 +81,9 @@
     .edit-btn { flex:1; padding:11px; border:none; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
     .edit-btn.save { background:var(--navy); color:#FFFFFF; }
     .edit-btn.cancel { background:var(--warm-gray); color:var(--ink-sub); }
+    .header-right { display:flex; align-items:center; gap:10px; }
+    .edit-open-btn { background:transparent; color:var(--gold-soft); border:1px solid rgba(214,195,151,0.55); padding:5px 11px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:0.6px; cursor:pointer; }
+    .edit-open-btn:hover { background:rgba(214,195,151,0.16); }
     /* PC(와이드 화면)에서는 수정창을 오른쪽에 고정해 시험지를 가리지 않게 */
     @media (min-width: 900px) {
       .edit-modal { justify-content:flex-end; align-items:stretch; padding:0; background:transparent; }
@@ -100,7 +103,10 @@
     <header class="header">
       <div class="header-top">
         <span class="academy-en">RUN MATH ACADEMY</span>
-        <span class="report-date" id="dispDate"></span>
+        <div class="header-right">
+          <span class="report-date" id="dispDate"></span>
+          <button class="edit-open-btn" onclick="openAdminEdit()">수정</button>
+        </div>
       </div>
       <h1 class="topic-title" id="dispTopic"></h1>
       <div class="student-line">
@@ -267,10 +273,11 @@
 
     function openAdminEdit() {
       if (!REPORT_DATA) return;
-      const pwd = prompt("원장님 수정 비밀번호를 입력하세요.");
-      if (pwd !== "1239") {
-        if (pwd !== null) alert("비밀번호가 일치하지 않습니다.");
-        return;
+      if (localStorage.getItem("runmath_admin") !== "ok") {
+        const pwd = prompt("원장님 수정 비밀번호를 입력하세요.");
+        if (pwd === null) return;
+        if (pwd !== "1239") { alert("비밀번호가 일치하지 않습니다."); return; }
+        localStorage.setItem("runmath_admin", "ok");
       }
       document.getElementById("edTopic").value = REPORT_DATA.topic || "";
       document.getElementById("edTotal").value = REPORT_DATA.totalCount || 0;
