@@ -84,7 +84,7 @@
     /* PC(와이드 화면)에서는 수정창을 오른쪽에 고정해 시험지를 가리지 않게 */
     @media (min-width: 900px) {
       .edit-modal { justify-content:flex-end; align-items:stretch; padding:0; background:transparent; }
-      .edit-box { max-width:420px; max-height:100vh; height:100vh; border-top:none; border-left:4px solid var(--navy); box-shadow:-10px 0 36px rgba(20,30,48,0.18); padding:24px 26px 32px; }
+      .edit-box { position:fixed; top:0; right:max(0px, calc(50% - 445px)); max-width:420px; width:420px; max-height:100vh; height:100vh; border-top:none; border-left:4px solid var(--navy); box-shadow:-10px 0 36px rgba(20,30,48,0.18); padding:24px 26px 32px; }
       .sheet { transition:margin 0.25s ease; }
       body.editing .sheet { margin-right:450px; }
     }
