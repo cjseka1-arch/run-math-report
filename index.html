@@ -82,8 +82,6 @@
     .edit-btn.save { background:var(--navy); color:#FFFFFF; }
     .edit-btn.cancel { background:var(--warm-gray); color:var(--ink-sub); }
     .header-right { display:flex; align-items:center; gap:10px; }
-    .edit-open-btn { background:transparent; color:var(--gold-soft); border:1px solid rgba(214,195,151,0.55); padding:5px 11px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:0.6px; cursor:pointer; }
-    .edit-open-btn:hover { background:rgba(214,195,151,0.16); }
     /* PC(와이드 화면)에서는 수정창을 오른쪽에 고정해 시험지를 가리지 않게 */
     @media (min-width: 900px) {
       .edit-modal { justify-content:flex-end; align-items:stretch; padding:0; background:transparent; }
@@ -105,7 +103,6 @@
         <span class="academy-en">RUN MATH ACADEMY</span>
         <div class="header-right">
           <span class="report-date" id="dispDate"></span>
-          <button class="edit-open-btn" onclick="openAdminEdit()">수정</button>
         </div>
       </div>
       <h1 class="topic-title" id="dispTopic"></h1>
